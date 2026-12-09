@@ -83,9 +83,9 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: 'ar_KW',
     type: 'website',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: `${siteConfig.name} — ${siteConfig.nameEn}` }],
+    images: [{ url: '/og-image.jpg?v=2', width: 1200, height: 630, alt: `${siteConfig.name} — ${siteConfig.nameEn}` }],
   },
-  twitter: { card: 'summary_large_image', images: ['/og-image.jpg'] },
+  twitter: { card: 'summary_large_image', images: ['/og-image.jpg?v=2'] },
 };
 
 const jsonLd = {
@@ -97,7 +97,7 @@ const jsonLd = {
   description: siteConfig.seoDescription,
   url: siteConfig.siteUrl,
   logo: `${siteConfig.siteUrl}/icon-512.png?v=${ICON_VERSION}`,
-  image: `${siteConfig.siteUrl}/og-image.jpg`,
+  image: `${siteConfig.siteUrl}/og-image.jpg?v=2`,
   telephone: `+${siteConfig.whatsappNumber}`,
   foundingDate: String(siteConfig.foundedYear),
   numberOfEmployees: { '@type': 'QuantitativeValue', value: siteConfig.teamSize },

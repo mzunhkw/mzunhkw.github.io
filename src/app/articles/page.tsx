@@ -5,15 +5,15 @@ import { siteConfig } from '@/data/site-config';
 import { absoluteUrl, breadcrumbLd } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 
-const title = 'مقالات ونصائح الأثاث والتنجيد | منجرة مزونة';
+const title = 'مقالات ونصائح الستائر والكنب | مزونة';
 const description =
-  'مقالات منجرة مزونة: أسعار تنجيد الكنب والفرق بين التنجيد والتلبيس، أفكار كبت ملابس وكبت زاوية، مقاسات السرير، وتفصيل الديوانيات.';
+  'مقالات مزونة عن ستائر الويفي والكتان والكنب: حساب سعر الويفي بالمتر الطولي، الشيفون والبلاك اوت، سكة الويفي، وأسعار تنجيد الكنب.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: '/articles/' },
-  openGraph: { title, description, url: '/articles/', siteName: siteConfig.name, locale: 'ar_KW', type: 'website', images: ['/og-image.jpg'] },
+  openGraph: { title, description, url: '/articles/', siteName: siteConfig.name, locale: 'ar_KW', type: 'website', images: ['/og-image.jpg?v=2'] },
 };
 
 export default function ArticlesIndex() {
@@ -41,9 +41,9 @@ export default function ArticlesIndex() {
         <span>المقالات</span>
       </nav>
 
-      <h1 className="text-2xl sm:text-4xl">مقالات ونصائح من منجرة مزونة</h1>
+      <h1 className="text-2xl sm:text-4xl">مقالات ونصائح الستائر والكنب من مزونة</h1>
       <p className="mt-4 max-w-3xl text-ink/75 leading-relaxed">
-        نصائح عملية من خبرتنا في تفصيل الأثاث والتنجيد في الكويت منذ {siteConfig.foundedYear}: الأسعار، المقاسات، وأفكار التصميم.
+        نصائح عملية من خبرتنا في الكويت منذ {siteConfig.foundedYear} في تفصيل الستائر والكنب والتنجيد: الأسعار، المقاسات، واختيار القماش.
       </p>
 
       <div className="mt-8 grid sm:grid-cols-2 gap-4">

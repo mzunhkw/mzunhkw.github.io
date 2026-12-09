@@ -73,7 +73,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path, siteName: siteConfig.name, locale: 'ar_KW', type: 'website', images: ['/og-image.jpg'] },
+  openGraph: { title, description, url: path, siteName: siteConfig.name, locale: 'ar_KW', type: 'website', images: ['/og-image.jpg?v=2'] },
 };
 
 export default function WarrantyPage() {

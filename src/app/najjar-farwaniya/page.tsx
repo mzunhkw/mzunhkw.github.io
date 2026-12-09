@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: { absolute: area.title },
   description: area.description,
   alternates: { canonical: area.path },
-  openGraph: { title: area.title, description: area.description, url: area.path, siteName: siteConfig.name, locale: 'ar_KW', type: 'website', images: ['/og-image.jpg'] },
+  openGraph: { title: area.title, description: area.description, url: area.path, siteName: siteConfig.name, locale: 'ar_KW', type: 'website', images: ['/og-image.jpg?v=2'] },
 };
 
 export default function Page() {
