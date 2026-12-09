@@ -15,6 +15,7 @@ import { siteConfig } from '@/data/site-config';
 import { absoluteUrl, breadcrumbLd } from '@/lib/seo';
 import { READY_GROUPS, readyGroupHref } from '@/data/ready-groups';
 import { areaPages } from '@/data/area-pages';
+import { services } from '@/data/services';
 import { isHiddenHref } from '@/data/hidden-sections';
 import { articlesLinkingTo } from '@/data/articles';
 
@@ -203,6 +204,11 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
     .filter((a) => !isHiddenHref(a.path))
     .find((a) => [...a.districts, ...(a.regionAliases || [])].some((d) => (product.region || '').includes(d)));
   const guides = category ? articlesLinkingTo(`/category/${category.slug}/`) : [];
+  // صفحة منطقة الستائر (مثل /sitaer-jahra/) لأعمال الستائر المنفذة في تلك المنطقة
+  const curtainArea =
+    category && /curtains$/.test(category.slug)
+      ? services.find((s) => s.group === 'area' && areaPages.some((a) => a.governorate && s.h1.includes(a.governorate) && (product.region || '').includes(a.governorate)))
+      : undefined;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-4 pb-28 sm:py-12" data-wa-label={category?.name || product.title}>
@@ -320,11 +326,16 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       </div>
       </div>
 
-      {(areaPage || guides.length > 0) && (
+      {(areaPage || curtainArea || guides.length > 0) && (
         <section className="mt-10 flex flex-wrap gap-2" aria-label="روابط ذات صلة">
           {areaPage && (
             <Link href={areaPage.path} className="bg-cream border border-sand rounded-full px-3 py-1.5 text-sm hover:border-sage-soft">
               نجار {areaPage.governorate} — منجرة مزونة
+            </Link>
+          )}
+          {curtainArea && (
+            <Link href={curtainArea.path} className="bg-cream border border-sand rounded-full px-3 py-1.5 text-sm hover:border-sage-soft">
+              {curtainArea.navLabel || curtainArea.h1}
             </Link>
           )}
           {guides.map((g) => (

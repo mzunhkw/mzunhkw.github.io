@@ -21,7 +21,7 @@
     { "path": "/ready/bath-kitchen/", "to": "/", "whileHidden": "ready-pieces" },
     { "path": "/ready/smart-home/", "to": "/", "whileHidden": "ready-pieces" },
     { "path": "/najjar-mubarak-al-kabeer/", "to": "/" },
-    { "path": "/najjar-jahra/", "to": "/" },
+    { "path": "/najjar-jahra/", "to": "/sitaer-jahra/" },
     { "path": "/najjar-hawalli/", "to": "/" },
     { "path": "/najjar-ahmadi/", "to": "/" },
     { "path": "/najjar-farwaniya/", "to": "/" },

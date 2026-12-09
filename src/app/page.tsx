@@ -42,7 +42,8 @@ export default function HomePage() {
   // (طلب المالك 2026-12-09) الموقع للستائر الويفي والكتان والكنب فقط: الستائر أولًا ثم الكنب والمجالس والمساند.
   // الأقسام المخفية (غرف النوم، الطاولات، الوجار…) تسقط من هنا تلقائيًا لأنها خارج categories.
   const curtainServices = services.filter((s) => s.group === 'curtains');
-  const upholsteryServices = services.filter((s) => s.group !== 'curtains');
+  const upholsteryServices = services.filter((s) => !s.group || s.group === 'upholstery');
+  const areaServices = services.filter((s) => s.group === 'area');
   const fromPrice = (s: (typeof services)[number]) =>
     s.pricing?.tiers?.length ? Math.min(...s.pricing.tiers.map((t) => t.pricePerMeter)) : s.pricing?.pricePerMeter;
   const curtainWorks = byNewest
@@ -139,6 +140,17 @@ export default function HomePage() {
                 <ProductCard key={p.slug} product={p} compact />
               ))}
             </div>
+          )}
+          {areaServices.length > 0 && (
+            <p className="mt-5 text-ink/80">
+              أعمالنا حسب المنطقة:{' '}
+              {areaServices.map((s, i) => (
+                <span key={s.slug}>
+                  {i > 0 && '، '}
+                  <Link href={s.path} className="text-sage underline underline-offset-4">{s.navLabel || s.h1}</Link>
+                </span>
+              ))}
+            </p>
           )}
           <a
             href={whatsappLink('تفصيل ستائر ويفي وكتان', '/')}
