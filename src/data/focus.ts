@@ -7,10 +7,11 @@
 // - يرتّب المنتجات بحيث تظهر أعمال غرف النوم والكنب أولًا.
 // - الأقسام الثانوية تبقى منشورة ومفهرسة، لكن بظهور أخف وبدون صور كبيرة أو عروض في الرئيسية.
 // (ملف TS وليس categories.json حتى لا تمسحه لوحة الإدارة عند حفظ التصنيفات.)
-export const FOCUS_CATEGORY_SLUGS = ['ready-pieces', 'bedrooms', 'sofas', 'tables', 'coffee-wijar', 'majlis', 'cushions', 'tv-wall-decor', 'under-stairs'] as const;
+// (طلب المالك 2026-12-09: الموقع للستائر الويفي والكتان والكنب فقط — بقية الأقسام مخفية؛ تبقى في القائمة لترتيبها عند إظهارها.)
+export const FOCUS_CATEGORY_SLUGS = ['wave-curtains', 'linen-curtains', 'sofas', 'majlis', 'cushions', 'ready-pieces', 'bedrooms', 'tables', 'coffee-wijar', 'tv-wall-decor', 'under-stairs'] as const;
 
 // الأقسام الرئيسية التي تُبنى حولها الرئيسية
-export const PRIMARY_FOCUS_SLUGS = ['bedrooms', 'sofas', 'tables'] as const;
+export const PRIMARY_FOCUS_SLUGS = ['wave-curtains', 'linen-curtains', 'sofas'] as const;
 
 export const isFocusCategory = (slug: string) => (FOCUS_CATEGORY_SLUGS as readonly string[]).includes(slug);
 

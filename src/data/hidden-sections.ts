@@ -1,6 +1,7 @@
 import productsData from './products.json';
 import categoriesData from './categories.json';
 import retiredRedirects from './retired-redirects.json';
+import hiddenRoutes from './hidden-routes.json';
 
 // إخفاء مؤقت لأقسام كاملة من الموقع ومن جوجل.
 // المصدر: الحقل hidden في categories.json — يُغيَّر من لوحة الإدارة (تبويب التصنيفات ← «إخفاء من الموقع» / «إظهار بالموقع»).
@@ -15,7 +16,8 @@ export const isHiddenCategory = (slug: string) => HIDDEN_CATEGORY_SLUGS.includes
 
 // مقالات موضوعها بالكامل عن قسم معيّن: تُخفى معه وتعود معه تلقائيًا
 // (مقالات أسرّة الأطفال وطاولات القهوة حُذفت نهائيًا 2026-11-04 — انظر retired-redirects.json)
-const ARTICLE_TOPIC_CATEGORY: Record<string, string> = {};
+// المصدر: articleTopics في hidden-routes.json (طلب المالك 2026-12-09: الموقع للستائر والكنب فقط)
+const ARTICLE_TOPIC_CATEGORY: Record<string, string> = hiddenRoutes.articleTopics;
 export const HIDDEN_ARTICLE_SLUGS: string[] = Object.entries(ARTICLE_TOPIC_CATEGORY)
   .filter(([, cat]) => isHiddenCategory(cat))
   .map(([slug]) => slug);
@@ -32,10 +34,20 @@ export const isHiddenProductSlug = (slug?: string) => !!slug && hiddenProductSlu
 // أي رابط داخلي لصفحة مُزالة يُحذف تلقائيًا من القوائم والمقالات.
 const RETIRED_PATHS = new Set((retiredRedirects as { from: string; to: string }[]).map((r) => r.from));
 
+// صفحات ثابتة مخفية (طلب المالك 2026-12-09): صفحات المناطق «نجار …» وصفحات غرف النوم والقطع الجاهزة.
+// المصدر: routes في hidden-routes.json — الصفحة المرتبطة بقسم (whileHidden) تعود تلقائيًا عند إظهار القسم.
+// تُحذف من out/ بعد البناء ويُكتب مكانها تحويل لأقرب صفحة ظاهرة (scripts/write-redirects.mjs).
+export const HIDDEN_ROUTE_PATHS = new Set(
+  (hiddenRoutes.routes as { path: string; whileHidden?: string }[])
+    .filter((r) => !r.whileHidden || isHiddenCategory(r.whileHidden))
+    .map((r) => r.path)
+);
+
 // هل يشير الرابط الداخلي إلى صفحة مخفية أو مُزالة؟ (قسم أو منتج أو مقال)
 export function isHiddenHref(href: string): boolean {
   const path = href.split(/[?#]/)[0];
-  if (RETIRED_PATHS.has(path.endsWith('/') ? path : path + '/')) return true;
+  const withSlash = path.endsWith('/') ? path : path + '/';
+  if (RETIRED_PATHS.has(withSlash) || HIDDEN_ROUTE_PATHS.has(withSlash)) return true;
   const m = href.match(/^\/(category|products|articles)\/([^/?#]+)\/?/);
   if (!m) return false;
   if (m[1] === 'category') return isHiddenCategory(m[2]);

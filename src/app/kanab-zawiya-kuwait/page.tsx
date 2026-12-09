@@ -166,7 +166,7 @@ export default function CornerSofaPage() {
           <Link href="/category/sofas/" className="bg-cream border border-sand rounded-full px-3 py-1.5 text-sm hover:border-sage-soft">كنب وقنفات مودرن</Link>
           <Link href="/kanab-amriki-kuwait/" className="bg-cream border border-sand rounded-full px-3 py-1.5 text-sm hover:border-sage-soft">كنب أمريكي</Link>
           <Link href="/tanjeed-sofa-kuwait/" className="bg-cream border border-sand rounded-full px-3 py-1.5 text-sm hover:border-sage-soft">تنجيد كنب وتلبيس قنفات</Link>
-          <Link href="/athath-dajeej/" className="bg-cream border border-sand rounded-full px-3 py-1.5 text-sm hover:border-sage-soft">معرضنا في الضجيج</Link>
+          <Link href="/sitaer-wave-kuwait/" className="bg-cream border border-sand rounded-full px-3 py-1.5 text-sm hover:border-sage-soft">ستائر ويفي</Link>
         </div>
       </section>
     </div>

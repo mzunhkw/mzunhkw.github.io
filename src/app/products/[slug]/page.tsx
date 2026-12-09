@@ -15,6 +15,7 @@ import { siteConfig } from '@/data/site-config';
 import { absoluteUrl, breadcrumbLd } from '@/lib/seo';
 import { READY_GROUPS, readyGroupHref } from '@/data/ready-groups';
 import { areaPages } from '@/data/area-pages';
+import { isHiddenHref } from '@/data/hidden-sections';
 import { articlesLinkingTo } from '@/data/articles';
 
 export function generateStaticParams() {
@@ -197,7 +198,10 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   ];
 
   // روابط داخلية: صفحة "نجار المحافظة" حسب منطقة المنتج، ومقالات القسم
-  const areaPage = areaPages.find((a) => [...a.districts, ...(a.regionAliases || [])].some((d) => (product.region || '').includes(d)));
+  // صفحات «نجار المحافظة» مخفية حاليًا (hidden-routes.json) — لا رابط لصفحة مخفية
+  const areaPage = areaPages
+    .filter((a) => !isHiddenHref(a.path))
+    .find((a) => [...a.districts, ...(a.regionAliases || [])].some((d) => (product.region || '').includes(d)));
   const guides = category ? articlesLinkingTo(`/category/${category.slug}/`) : [];
 
   return (

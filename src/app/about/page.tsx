@@ -100,8 +100,8 @@ export default function AboutPage() {
       <div className="mt-6 space-y-4 text-ink/75 leading-relaxed">
         <p>
           بدأت منجرة {siteConfig.name} في الضجيج عام {siteConfig.foundedYear} منجرةً فقط، ثم توسعت لتصبح منجرة ومعرضًا للأثاث
-          في المكان نفسه. نفصّل الكنب والقنفات، وغرف النوم وكبتات الملابس، والمجالس والمساند، وننجّد الأثاث
-          القديم ونجدده.
+          في المكان نفسه. اليوم نركّز على تفصيل ستائر الويفي والكتان، وتفصيل الكنب والقنفات والمجالس والمساند،
+          وتنجيد الكنب القديم وتجديده.
         </p>
         <p>
           منذ التأسيس أصدرنا {siteConfig.projectsText} بفواتير مرقّمة، بين أعمال بسيطة كتنجيد قطعة واحدة ومشاريع كبيرة
@@ -186,15 +186,12 @@ export default function AboutPage() {
               {c.name}
             </Link>
           ))}
-          <Link href="/tafseel-kabatat-kuwait/" className="border border-sand bg-white rounded-full px-4 py-2 text-sm hover:border-sage-soft">
-            تفصيل كبتات ملابس
-          </Link>
         </div>
       </section>
 
       {services.length > 0 && (
         <section className="mt-10">
-          <h2 className="text-xl sm:text-2xl mb-4">خدمات التنجيد</h2>
+          <h2 className="text-xl sm:text-2xl mb-4">خدماتنا</h2>
           <div className="flex flex-wrap gap-3">
             {services.map((s) => (
               <Link

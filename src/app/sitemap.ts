@@ -7,6 +7,7 @@ import { areaPages } from '@/data/area-pages';
 import { articles } from '@/data/articles';
 import { siteConfig } from '@/data/site-config';
 import { readyGroupsWithItems, readyGroupHref } from '@/data/ready-groups';
+import { isHiddenHref } from '@/data/hidden-sections';
 
 // مطلوب مع output: 'export' (تصدير ساكن)
 export const dynamic = 'force-static';
@@ -210,5 +211,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...staticUrls, ...categoryUrls, ...readyTypeUrls, ...serviceUrls, ...wardrobeUrls, ...areaUrls, ...articleUrls, ...productUrls];
+  // الصفحات المخفية (hidden-routes.json) تتحول لصفحات أخرى — لا تدخل خريطة الموقع
+  return [...staticUrls, ...categoryUrls, ...readyTypeUrls, ...serviceUrls, ...wardrobeUrls, ...areaUrls, ...articleUrls, ...productUrls].filter(
+    (u) => !isHiddenHref(u.url.slice(base.length) || '/')
+  );
 }

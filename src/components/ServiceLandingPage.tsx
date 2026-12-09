@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { articlesLinkingTo } from '@/data/articles';
 import { categories } from '@/data/categories';
+import { visibleProducts } from '@/data/products';
 import { siteConfig, whatsappGeneralMessage } from '@/data/site-config';
 import { breadcrumbLd, absoluteUrl } from '@/lib/seo';
 import { services, ServicePage } from '@/data/services';
@@ -12,7 +13,11 @@ export default function ServiceLandingPage({ service }: { service: ServicePage }
   const whatsapp = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
     `${whatsappGeneralMessage} - ${service.h1}`
   )}`;
-  const category = categories.find((c) => c.slug === service.relatedCategorySlug);
+  // رابط القسم فقط إذا فيه أعمال ظاهرة (القسم الفارغ غير مفهرس)
+  const category = categories.find(
+    (c) => c.slug === service.relatedCategorySlug && visibleProducts.some((p) => p.categorySlug === c.slug)
+  );
+  const unit = service.pricing?.unit || 'للمتر الواحد';
   const otherServices = services.filter((s) => s.slug !== service.slug);
 
   const serviceLd = {
@@ -48,7 +53,7 @@ export default function ServiceLandingPage({ service }: { service: ServicePage }
         '@type': 'UnitPriceSpecification',
         price,
         priceCurrency: pricing.currency,
-        unitText: 'متر',
+        unitText: pricing.unit ? pricing.unit.replace(/^لل/, 'ال') : 'متر',
       },
       availability: 'https://schema.org/InStock',
       url: absoluteUrl(service.path),
@@ -111,14 +116,14 @@ export default function ServiceLandingPage({ service }: { service: ServicePage }
             <ul className="space-y-1">
               {service.pricing.tiers.map((t) => (
                 <li key={t.label} className="text-ink/75 leading-relaxed">
-                  {t.label}: {t.pricePerMeter} دنانير للمتر الواحد
+                  {t.label}: {t.pricePerMeter} د.ك {unit}
                 </li>
               ))}
             </ul>
           ) : (
             service.pricing.pricePerMeter !== undefined && (
               <p className="text-ink/75 leading-relaxed">
-                {service.pricing.pricePerMeter} دنانير للمتر الواحد
+                {service.pricing.pricePerMeter} د.ك {unit}
                 {service.pricing.material ? `، بخامة ${service.pricing.material}` : ''}.
               </p>
             )

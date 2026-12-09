@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { siteConfig } from '@/data/site-config';
 
 // تصميم «سوق إلكتروني» (اعتمده المالك 2026-11-27): هيدر أخضر بشعار وشريط بحث.
+// (2026-12-09) القائمة للستائر الويفي والكتان والكنب فقط (طلب المالك).
 // شريط البحث خارج الهيدر اللاصق حتى لا يأخذ مساحة كبيرة على الجوال أثناء التمرير.
 // البحث نموذج GET عادي إلى /products/?q=… (يعمل بدون JavaScript، والصفحة لها canonical ثابت).
 export default function Header() {
@@ -16,7 +17,7 @@ export default function Header() {
               src="/logo-header.webp"
               srcSet="/logo-header-88.webp 88w, /logo-header.webp 132w"
               sizes="(max-width: 600px) 44px, 53px"
-              alt={`شعار ${siteConfig.name} للأثاث والديكور`}
+              alt={`شعار ${siteConfig.name} للستائر والكنب`}
               width={132}
               height={121}
               fetchPriority="high"
@@ -26,14 +27,15 @@ export default function Header() {
 
           <nav className="desktop-nav" aria-label="التنقل الرئيسي">
             <Link href="/" className="nav-link">الرئيسية</Link>
-            <Link href="/category/ready-pieces/" className="nav-link">قطع جاهزة</Link>
-            <Link href="/products/" className="nav-link">المنتجات</Link>
+            <Link href="/sitaer-wave-kuwait/" className="nav-link">ستائر ويفي</Link>
+            <Link href="/sitaer-kittan-kuwait/" className="nav-link">ستائر كتان</Link>
+            <Link href="/category/sofas/" className="nav-link">الكنب</Link>
             <Link href="/#upholstery" className="nav-link">التنجيد</Link>
             <Link href="/about/" className="nav-link">من نحن</Link>
           </nav>
 
-          <Link href="/category/ready-pieces/" className="header-cta">
-            قطع جاهزة
+          <Link href="/sitaer-wave-kuwait/" className="header-cta">
+            ستائر ويفي
           </Link>
         </div>
       </header>
@@ -46,7 +48,7 @@ export default function Header() {
               <path d="M20 20l-3.5-3.5" />
             </svg>
             <span className="sr-only">بحث في المنتجات</span>
-            <input type="search" name="q" placeholder="ابحث باسم القطعة أو رقمها MZ" autoComplete="off" />
+            <input type="search" name="q" placeholder="ابحث في أعمال الكنب والمجالس" autoComplete="off" />
           </label>
           <span className="header-search-note">توصيل داخل الكويت</span>
         </form>

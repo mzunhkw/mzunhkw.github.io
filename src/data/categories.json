@@ -1,5 +1,15 @@
 [
   {
+    "slug": "wave-curtains",
+    "name": "ستائر ويفي",
+    "updatedAt": "2026-12-09T16:00:00.000Z"
+  },
+  {
+    "slug": "linen-curtains",
+    "name": "ستائر كتان",
+    "updatedAt": "2026-12-09T16:00:00.000Z"
+  },
+  {
     "slug": "sofas",
     "name": "كنب وقنفات"
   },
@@ -13,31 +23,38 @@
   },
   {
     "slug": "bedrooms",
-    "name": "غرف نوم"
+    "name": "غرف نوم",
+    "hidden": true
   },
   {
     "slug": "tables",
-    "name": "طاولات طعام"
+    "name": "طاولات طعام",
+    "hidden": true
   },
   {
     "slug": "under-stairs",
-    "name": "ديكور تحت الدرج"
+    "name": "ديكور تحت الدرج",
+    "hidden": true
   },
   {
     "slug": "decor",
-    "name": "ديكور مدخل وكونسول ومرايا"
+    "name": "ديكور مدخل وكونسول ومرايا",
+    "hidden": true
   },
   {
     "slug": "tv-wall-decor",
-    "name": "ديكور شاشة خشب ومكتبات تلفزيون"
+    "name": "ديكور شاشة خشب ومكتبات تلفزيون",
+    "hidden": true
   },
   {
     "slug": "coffee-wijar",
-    "name": "وجار ديوانية وركن قهوة"
+    "name": "وجار ديوانية وركن قهوة",
+    "hidden": true
   },
   {
     "slug": "ready-pieces",
     "name": "قطع جاهزة للتوصيل",
-    "updatedAt": "2026-11-27T18:00:00.000Z"
+    "updatedAt": "2026-11-27T18:00:00.000Z",
+    "hidden": true
   }
 ]
