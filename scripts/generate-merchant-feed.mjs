@@ -22,6 +22,9 @@ const GROUP_NAMES = {
 };
 
 const products = JSON.parse(readFileSync(new URL('../src/data/products.json', import.meta.url), 'utf8'));
+const categories = JSON.parse(readFileSync(new URL('../src/data/categories.json', import.meta.url), 'utf8'));
+// القطع في قسم مخفي لا صفحة لها (تتحول لصفحة أخرى) — لا تُرسل لـ Merchant Center حتى لا تظهر أخطاء
+const hiddenCats = new Set(categories.filter((c) => c.hidden === true).map((c) => c.slug));
 const today = new Date().toISOString().slice(0, 10);
 
 const esc = (s) =>
@@ -38,6 +41,7 @@ const ready = products
   .filter(
     (p) =>
       p.published &&
+      !hiddenCats.has(p.categorySlug) &&
       (!p.publishDate || p.publishDate <= today) &&
       p.availability === 'ready-piece' &&
       p.ref &&

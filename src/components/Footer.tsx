@@ -2,6 +2,29 @@ import Link from 'next/link';
 import { categories } from '@/data/categories';
 import { siteConfig, whatsappLink } from '@/data/site-config';
 import { areaPages } from '@/data/area-pages';
+import { services } from '@/data/services';
+import { visibleProducts } from '@/data/products';
+import { isHiddenHref } from '@/data/hidden-sections';
+
+// روابط التذييل (2026-12-09: الموقع للستائر والكنب): أي رابط لصفحة مخفية يسقط تلقائيًا ويعود عند إظهارها
+const footerLinks = [
+  { href: '/about/', label: 'من نحن' },
+  ...services.map((s) => ({ href: s.path, label: s.navLabel || s.h1 })),
+  ...categories
+    // أقسام الستائر لها صفحات خدمة بالاسم نفسه أعلاه — لا تكرار في التذييل
+    .filter((c) => !services.some((s) => s.relatedCategorySlug === c.slug && s.group === 'curtains'))
+    .filter((c) => visibleProducts.some((p) => p.categorySlug === c.slug))
+    .map((c) => ({ href: `/category/${c.slug}/`, label: c.name })),
+  { href: '/kanab-zawiya-kuwait/', label: 'كنب زاوية' },
+  { href: '/kanab-amriki-kuwait/', label: 'كنب أمريكي' },
+  { href: '/tafseel-kabatat-kuwait/', label: 'تفصيل كبتات ملابس' },
+  { href: '/athath-dajeej/', label: 'أثاث الضجيج' },
+  { href: '/ghuraf-nawm-arsan-kuwait/', label: 'غرف نوم عرسان' },
+  { href: '/tafseel-tasriha-kuwait/', label: 'تسريحة غرفة نوم' },
+  { href: '/warranty/', label: 'الضمان والإرجاع' },
+  { href: '/articles/', label: 'مقالات ونصائح' },
+  ...areaPages.map((a) => ({ href: a.path, label: `نجار ${a.governorate}` })),
+].filter((l) => !isHiddenHref(l.href));
 
 export default function Footer() {
   return (
@@ -62,38 +85,9 @@ export default function Footer() {
         </ul>
       </div>
       <nav aria-label="أقسام الموقع" className="max-w-6xl mx-auto px-4 sm:px-8 pb-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        <Link href="/about/" className="bg-cream border border-sand rounded-full px-3 py-1.5 text-ink/80 hover:border-sage-soft">
-          من نحن
-        </Link>
-        {categories.map((c) => (
-          <Link key={c.slug} href={`/category/${c.slug}/`} className="bg-cream border border-sand rounded-full px-3 py-1.5 text-ink/80 hover:border-sage-soft">
-            {c.name}
-          </Link>
-        ))}
-        <Link href="/tafseel-kabatat-kuwait/" className="bg-cream border border-sand rounded-full px-3 py-1.5 text-ink/80 hover:border-sage-soft">
-          تفصيل كبتات ملابس
-        </Link>
-        <Link href="/athath-dajeej/" className="bg-cream border border-sand rounded-full px-3 py-1.5 text-ink/80 hover:border-sage-soft">
-          أثاث الضجيج
-        </Link>
-        <Link href="/ghuraf-nawm-arsan-kuwait/" className="bg-cream border border-sand rounded-full px-3 py-1.5 text-ink/80 hover:border-sage-soft">
-          غرف نوم عرسان
-        </Link>
-        <Link href="/kanab-zawiya-kuwait/" className="bg-cream border border-sand rounded-full px-3 py-1.5 text-ink/80 hover:border-sage-soft">
-          كنب زاوية
-        </Link>
-        <Link href="/tafseel-tasriha-kuwait/" className="bg-cream border border-sand rounded-full px-3 py-1.5 text-ink/80 hover:border-sage-soft">
-          تسريحة غرفة نوم
-        </Link>
-        <Link href="/warranty/" className="bg-cream border border-sand rounded-full px-3 py-1.5 text-ink/80 hover:border-sage-soft">
-          الضمان والإرجاع
-        </Link>
-        <Link href="/articles/" className="bg-cream border border-sand rounded-full px-3 py-1.5 text-ink/80 hover:border-sage-soft">
-          مقالات ونصائح
-        </Link>
-        {areaPages.map((a) => (
-          <Link key={a.slug} href={a.path} className="bg-cream border border-sand rounded-full px-3 py-1.5 text-ink/80 hover:border-sage-soft">
-            نجار {a.governorate}
+        {footerLinks.map((l) => (
+          <Link key={l.href} href={l.href} className="bg-cream border border-sand rounded-full px-3 py-1.5 text-ink/80 hover:border-sage-soft">
+            {l.label}
           </Link>
         ))}
       </nav>

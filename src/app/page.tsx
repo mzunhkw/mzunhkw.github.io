@@ -14,12 +14,12 @@ import { readyPieces, readyGroupsWithItems, readyGroupHref } from '@/data/ready-
 import TrustSection from '@/components/TrustSection';
 
 export const metadata: Metadata = {
-  // «نجار» ~5,400/شهر و«نجار الكويت» ~1,600 و«منجرة» ~1,000 (Ubersuggest، الكويت، أكتوبر 2026)
-  title: { absolute: `منجرة ${siteConfig.name} | ${siteConfig.seoTitle}` },
+  // (2026-12-09) طلب المالك: الموقع للستائر الويفي والكتان والكنب فقط — لم يعد يستهدف «نجار/منجرة»
+  title: { absolute: `${siteConfig.seoTitle} | ${siteConfig.name}` },
   description: siteConfig.seoDescription,
   alternates: { canonical: '/' },
   openGraph: {
-    title: `منجرة ${siteConfig.name} | ${siteConfig.seoTitle}`,
+    title: `${siteConfig.seoTitle} | ${siteConfig.name}`,
     description: siteConfig.seoDescription,
     url: '/',
     siteName: siteConfig.name,
@@ -36,42 +36,43 @@ export default function HomePage() {
   const byNewest = [...visibleProducts].sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
   const latestOf = (slug: string, n: number) => byNewest.filter((p) => p.categorySlug === slug).slice(0, n);
   const featuredWorks = categories.flatMap((c) =>
-    latestOf(c.slug, c.slug === 'bedrooms' || c.slug === 'sofas' || c.slug === 'tables' ? 3 : 1)
+    latestOf(c.slug, ['sofas', 'majlis', 'wave-curtains', 'linen-curtains'].includes(c.slug) ? 3 : 1)
   );
 
-  // الأقسام الرئيسية في الرئيسية (طلب المالك 2026-11-23): غرف النوم ثم الكنب ثم طاولات الطعام، ثم الوجار
+  // (طلب المالك 2026-12-09) الموقع للستائر الويفي والكتان والكنب فقط: الستائر أولًا ثم الكنب والمجالس والمساند.
+  // الأقسام المخفية (غرف النوم، الطاولات، الوجار…) تسقط من هنا تلقائيًا لأنها خارج categories.
+  const curtainServices = services.filter((s) => s.group === 'curtains');
+  const upholsteryServices = services.filter((s) => s.group !== 'curtains');
+  const fromPrice = (s: (typeof services)[number]) =>
+    s.pricing?.tiers?.length ? Math.min(...s.pricing.tiers.map((t) => t.pricePerMeter)) : s.pricing?.pricePerMeter;
+  const curtainWorks = byNewest
+    .filter((p) => p.categorySlug === 'wave-curtains' || p.categorySlug === 'linen-curtains')
+    .sort((x, y) => Number(!!y.featured) - Number(!!x.featured))
+    .slice(0, 4);
   const showcases = [
-    {
-      slug: 'bedrooms',
-      eyebrow: 'تخصصنا الأول',
-      title: 'تفصيل غرف نوم كاملة',
-      text: 'سرير وكومودينات وكبت ملابس وتسريحة بخامة ولون موحّد، بمقاس الغرفة. نزورك لأخذ المقاسات وعرض العينات، والتصنيع في منجرتنا في الضجيج.',
-      cta: 'كل غرف النوم',
-      wa: 'تفصيل غرفة نوم كاملة',
-    },
     {
       slug: 'sofas',
       eyebrow: 'تفصيل وتنجيد',
       title: 'تفصيل كنب وقنفات',
-      text: 'كنب زاوية ومودرن وأمريكي بالمقاس والقماش واللون الذي تختاره، نجارة وتنجيد داخل منجرتنا.',
+      text: 'كنب زاوية ومودرن وأمريكي بالمقاس والقماش واللون الذي تختاره، والتفصيل والتنجيد في ورشتنا في الضجيج.',
       cta: 'كل الكنب والقنفات',
       wa: 'تفصيل كنب',
     },
     {
-      slug: 'tables',
-      eyebrow: 'تفصيل حسب المقاس',
-      title: 'تفصيل طاولات طعام',
-      text: 'طاولة طعام خشب أو رخام لـ4 و6 و7 أشخاص، مع كراسي منجّدة وطاولة بوفيه بالتصميم نفسه، بمقاس غرفة الطعام. التصنيع في منجرتنا في الضجيج والتوصيل مجاني.',
-      cta: 'كل طاولات الطعام',
-      wa: 'تفصيل طاولة طعام',
+      slug: 'majlis',
+      eyebrow: 'مجالس وديوانيات',
+      title: 'تفصيل مجالس عربية',
+      text: 'مجالس ظهر وكنب رسمي للديوانيات والصالات بطول الجدار، بالقماش واللون الذي تختاره.',
+      cta: 'كل المجالس',
+      wa: 'تفصيل مجلس',
     },
     {
-      slug: 'coffee-wijar',
-      eyebrow: 'تجهيز الديوانيات',
-      title: 'تفصيل وجار ديوانية',
-      text: 'وجار خشب من الأرض للسقف بمقاس جدار الديوانية: مكان للشاشة، رفوف لعرض الدلال، إضاءة مخفية وقاعدة لركن القهوة. 45 د.ك للمتر، والتصنيع والتركيب من منجرتنا في الضجيج.',
-      cta: 'كل أعمال الوجار',
-      wa: 'تفصيل وجار ديوانية',
+      slug: 'cushions',
+      eyebrow: 'جلسات أرضية',
+      title: 'مساند وجلسات أرضية',
+      text: 'مساند عربية وجلسات أرضية بمقاس المكان، مع تنجيد المساند القديمة وتبديل الإسفنج والقماش.',
+      cta: 'كل المساند',
+      wa: 'مساند وجلسات أرضية',
     },
   ].filter((sc) => categories.some((c) => c.slug === sc.slug));
 
@@ -103,12 +104,52 @@ export default function HomePage() {
     <div className="home-page">
       {/* تصميم «سوق إلكتروني» (اعتمده المالك 2026-11-27): القطع الجاهزة أولًا.
           نص H1 والعنوان والوصف كما هي حرفيًا (لا تغيير على كلمات البحث الحالية). */}
-      <section className="store-intro" aria-label="منجرة مزونة">
+      <section className="store-intro" aria-label="مزونة">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
-          <h1>منجرة مزونة: نجار الكويت لتفصيل غرف النوم والكنب وطاولات الطعام ووجار الديوانية</h1>
-          <p>{readyPieces.length} قطعة جاهزة بسعر نهائي ورسوم توصيل مكتوبة، وتفصيل حسب الطلب من منجرتنا في الضجيج منذ {siteConfig.foundedYear}.</p>
+          <h1>مزونة: ستائر ويفي وكتان وتفصيل كنب في الكويت</h1>
+          <p>تفصيل ستائر ويفي وستائر كتان تركي بالمتر الطولي، وتفصيل وتنجيد الكنب والمجالس والمساند في ورشتنا بالضجيج منذ {siteConfig.foundedYear}.</p>
         </div>
       </section>
+
+      {curtainServices.length > 0 && (
+        <section className="max-w-6xl mx-auto px-4 sm:px-8 pt-8 sm:pt-12" aria-labelledby="curtains-title">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">تخصصنا الأول</span>
+              <h2 id="curtains-title">تفصيل ستائر ويفي وكتان</h2>
+            </div>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+            {curtainServices.map((s) => (
+              <Link key={s.slug} href={s.path} className="block bg-white border border-sand rounded-2xl p-5 sm:p-6 hover:border-sage-soft">
+                <strong className="block text-xl sm:text-2xl">{s.navLabel || s.h1}</strong>
+                {fromPrice(s) !== undefined && (
+                  <span className="block mt-2 text-sage font-medium">
+                    من {fromPrice(s)} د.ك {s.pricing?.unit || 'للمتر'}
+                  </span>
+                )}
+                <span className="block mt-3 text-ink/75 leading-relaxed">{s.description}</span>
+                <span className="inline-block mt-4 text-sage underline underline-offset-4">التفاصيل والأسعار ←</span>
+              </Link>
+            ))}
+          </div>
+          {curtainWorks.length > 0 && (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-6">
+              {curtainWorks.map((p) => (
+                <ProductCard key={p.slug} product={p} compact />
+              ))}
+            </div>
+          )}
+          <a
+            href={whatsappLink('تفصيل ستائر ويفي وكتان', '/')}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-grid mt-5 min-h-12 px-8 place-items-center bg-sage text-white rounded-full"
+          >
+            اطلب زيارة المندوب بعينات الستائر
+          </a>
+        </section>
+      )}
 
       {readyGroups.length > 0 && (
         <nav className="store-groups" aria-label="أنواع القطع الجاهزة">
@@ -254,7 +295,7 @@ export default function HomePage() {
         </div>
 
         <div className="category-grid visual">
-          {categories.map((c) => {
+          {categories.filter((c) => countOf(c.slug) > 0).map((c) => {
             const seo = getCategorySeo(c.slug, c.name);
             const cover = coverOf(c.slug);
             const count = countOf(c.slug);
@@ -287,7 +328,7 @@ export default function HomePage() {
           </div>
 
           <div className="service-list">
-            {services.map((s) => (
+            {upholsteryServices.map((s) => (
               <Link key={s.slug} href={s.path} className="service-item">
                 <span>
                   <strong>{s.h1}</strong>
@@ -341,12 +382,12 @@ export default function HomePage() {
 
           <div className="about-copy">
             <span className="eyebrow">عن مزونة</span>
-            <h2>أثاث وديكور بتفاصيل تناسب بيتك</h2>
+            <h2>ستائر وكنب بتفصيل يناسب بيتك</h2>
             <p>
-              مزونة منجرة ومعرض للأثاث والديكور في الكويت منذ {siteConfig.foundedYear}، ونفّذنا {siteConfig.projectsText}.
-              نوفّر <Link href="/category/bedrooms/">غرف نوم</Link>، <Link href="/category/sofas/">كنب وقنفات</Link>، <Link href="/category/tables/">طاولات طعام</Link>،
-              <Link href="/category/coffee-wijar/"> وجار ديوانية</Link>، <Link href="/category/majlis/">مجالس</Link> و<Link href="/category/cushions/"> مساند</Link>،
-              جاهزة أو بالتفصيل حسب الطلب بالمقاس والقماش واللون المناسب.
+              مزونة في الكويت منذ {siteConfig.foundedYear}، ونفّذنا {siteConfig.projectsText}.
+              نفصّل <Link href="/sitaer-wave-kuwait/">ستائر ويفي</Link> و<Link href="/sitaer-kittan-kuwait/">ستائر كتان</Link>،
+              و<Link href="/category/sofas/">كنب وقنفات</Link> و<Link href="/category/majlis/">مجالس</Link> و<Link href="/category/cushions/">مساند</Link>
+              بالمقاس والقماش واللون الذي تختاره.
             </p>
             <p>
               معرضنا في {siteConfig.address}، والدوام {siteConfig.hours}. للاستفسار عن أي قطعة أو طلب تفصيل،
