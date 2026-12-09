@@ -26,7 +26,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       type: 'article',
       publishedTime: a.datePublished,
       modifiedTime: a.dateModified,
-      images: ['/og-image.jpg'],
+      images: ['/og-image.jpg?v=2'],
     },
   };
 }

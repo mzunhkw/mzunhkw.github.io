@@ -30,7 +30,7 @@ export function generateMetadata({ params }: { params: { type: string } }): Meta
       siteName: siteConfig.name,
       locale: 'ar_KW',
       type: 'website',
-      images: [g.cover || '/og-image.jpg'],
+      images: [g.cover || '/og-image.jpg?v=2'],
     },
   };
 }

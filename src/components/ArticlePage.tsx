@@ -27,7 +27,7 @@ export default function ArticlePage({ article }: { article: Article }) {
     dateModified: article.dateModified,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
-    image: gallery.length > 0 ? gallery.map((g) => absoluteUrl(g.src)) : [absoluteUrl('/og-image.jpg')],
+    image: gallery.length > 0 ? gallery.map((g) => absoluteUrl(g.src)) : [absoluteUrl('/og-image.jpg?v=2')],
     author: { '@type': 'Organization', name: `منجرة ${siteConfig.name}`, url: siteConfig.siteUrl },
     publisher: { '@id': `${siteConfig.siteUrl}/#store` },
   };
@@ -96,7 +96,7 @@ export default function ArticlePage({ article }: { article: Article }) {
               );
             })}
           </div>
-          <p className="text-sm text-ink/75 mt-2">صور حقيقية من أعمال منجرة مزونة</p>
+          <p className="text-sm text-ink/75 mt-2">صور حقيقية من أعمال مزونة</p>
         </section>
       )}
 

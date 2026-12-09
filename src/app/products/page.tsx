@@ -5,9 +5,9 @@ import { visibleProducts } from '@/data/products';
 import ProductCard from '@/components/ProductCard';
 
 export const metadata: Metadata = {
-  title: 'منتجات الأثاث — كنب وقنفات ومجالس ومساند',
+  title: 'أعمال مزونة — ستائر ويفي وكتان وكنب ومجالس',
   description:
-    'تصفح منتجات مزونة في الكويت: كنب وقنفات ومجالس ومساند وغرف نوم وطاولات وديكور، جاهزة أو بالتفصيل. استفسر عبر واتساب.',
+    'تصفح أعمال مزونة في الكويت: ستائر ويفي وستائر كتان، وكنب وقنفات ومجالس ومساند بالتفصيل حسب الطلب. استفسر عبر واتساب.',
   // كل روابط ?category=… تُنسب لهذه الصفحة عشان ما يتشتت الفهرس
   alternates: { canonical: '/products/' },
 };
