@@ -212,7 +212,8 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-4 pb-28 sm:py-12" data-wa-label={category?.name || product.title}>
-      <JsonLd data={structuredData} />
+      {/* منتج «السعر حسب الطلب» بلا بيانات Product: جوجل يشترط offers أو review، وغيابها خطأ في Search Console */}
+      {(woodPriced || product.price > 0) && <JsonLd data={structuredData} />}
       <JsonLd data={breadcrumbLd(crumbs)} />
 
       <nav aria-label="مسار التنقل" className="text-sm text-ink/75 mb-4">
