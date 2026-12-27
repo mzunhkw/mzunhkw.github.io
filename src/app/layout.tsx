@@ -1,3 +1,4 @@
+import { allPrices } from '@/data/prices';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
@@ -104,6 +105,16 @@ const jsonLd = {
   areaServed: { '@type': 'Country', name: 'الكويت' },
   // نطاق الأسعار التقديرية بالمتر للأقسام الظاهرة (من تنجيد المساند إلى المجالس الرسمية، والويفي 12–19 بالمتر الطولي)
   priceRange: '5 - 70 KWD',
+  makesOffer: allPrices.map((r) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: r.name, url: `${siteConfig.siteUrl}${r.href}` },
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      ...(r.max && r.max > r.price ? { minPrice: r.price, maxPrice: r.max } : { price: r.price }),
+      priceCurrency: 'KWD',
+      unitCode: 'MTR',
+    },
+  })),
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'مجمع علي عبدالوهاب',

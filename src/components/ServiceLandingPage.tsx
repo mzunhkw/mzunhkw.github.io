@@ -136,6 +136,7 @@ export default function ServiceLandingPage({ service }: { service: ServicePage }
           )}
           <p className="text-ink/75 leading-relaxed mt-2">التوصيل مجاني داخل الكويت.</p>
           {service.pricing.note && <p className="text-ink/75 leading-relaxed mt-2">{service.pricing.note}</p>}
+          <p className="mt-2"><Link href="/prices/" className="text-sage underline underline-offset-4">كل الأسعار وحاسبة التكلفة</Link></p>
         </section>
       )}
 

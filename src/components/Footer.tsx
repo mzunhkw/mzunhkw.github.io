@@ -9,6 +9,7 @@ import { isHiddenHref } from '@/data/hidden-sections';
 // روابط التذييل (2026-12-09: الموقع للستائر والكنب): أي رابط لصفحة مخفية يسقط تلقائيًا ويعود عند إظهارها
 const footerLinks = [
   { href: '/products/', label: 'كل الأعمال' },
+  { href: '/prices/', label: 'الأسعار' },
   { href: '/about/', label: 'من نحن' },
   ...services.map((s) => ({ href: s.path, label: s.navLabel || s.h1 })),
   ...categories

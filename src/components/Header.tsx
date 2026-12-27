@@ -31,6 +31,7 @@ export default function Header() {
             <Link href="/sitaer-kittan-kuwait/" className="nav-link">ستائر كتان</Link>
             <Link href="/category/sofas/" className="nav-link">الكنب</Link>
             <Link href="/#upholstery" className="nav-link">التنجيد</Link>
+            <Link href="/prices/" className="nav-link">الأسعار</Link>
             <Link href="/about/" className="nav-link">من نحن</Link>
           </nav>
 
