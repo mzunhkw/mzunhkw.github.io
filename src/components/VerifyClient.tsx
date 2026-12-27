@@ -65,7 +65,7 @@ export default function VerifyClient() {
   if (res.state === 'empty')
     return (
       <div className="bg-sage-mist rounded-2xl p-5 leading-relaxed text-ink/75">
-        امسح الباركود المطبوع على فاتورة منجرة مزونة بكاميرا الجوال، وستفتح هذه الصفحة وتعرض لك بيانات الفاتورة والضمان.
+        امسح الباركود المطبوع على فاتورة مزونة بكاميرا الجوال، وستفتح هذه الصفحة وتعرض لك بيانات الفاتورة والضمان.
       </div>
     );
 
@@ -74,7 +74,7 @@ export default function VerifyClient() {
       <div className="rounded-2xl p-5 border-2 border-red-300 bg-red-50 leading-relaxed">
         <p className="text-lg font-medium text-red-800">✗ لم نتمكن من التحقق من هذه الفاتورة</p>
         <p className="mt-2 text-ink/75">
-          الرابط غير مكتمل أو تم تعديله، أو الفاتورة ليست صادرة من منجرة مزونة. للتأكد راسلنا على واتساب{' '}
+          الرابط غير مكتمل أو تم تعديله، أو الفاتورة ليست صادرة من مزونة. للتأكد راسلنا على واتساب{' '}
           <span dir="ltr">{siteConfig.phoneDisplay}</span> برقم الفاتورة.
         </p>
       </div>
@@ -82,12 +82,12 @@ export default function VerifyClient() {
 
   const { p, codes } = res;
   const now = new Date().toISOString().slice(0, 10);
-  const wa = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(`مرحبا، استفسار عن ضمان الفاتورة رقم ${p.n} من منجرة مزونة`)}`;
+  const wa = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(`مرحبا، استفسار عن ضمان الفاتورة رقم ${p.n} من مزونة`)}`;
 
   return (
     <div className="space-y-5">
       <div className="rounded-2xl p-5 border-2 border-sage bg-sage-mist">
-        <p className="text-lg font-medium text-sage">✓ فاتورة صحيحة صادرة من منجرة مزونة</p>
+        <p className="text-lg font-medium text-sage">✓ فاتورة صحيحة صادرة من مزونة</p>
         <p className="mt-2 text-ink/75">
           رقم الفاتورة <b dir="ltr">{p.n}</b> بتاريخ <span dir="ltr">{p.d}</span>
         </p>

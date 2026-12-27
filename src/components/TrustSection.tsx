@@ -4,7 +4,7 @@ import { siteConfig } from '@/data/site-config';
 // قسم الثقة: فواتير مرقّمة بباركود تحقق موقّع رقميًا، وضمان مكتوب لكل قطعة،
 // وطلب رقم السجل التجاري عبر واتساب (لا يُنشر الرقم في الموقع — طلب المالك).
 export const commercialRegistrationLink = () =>
-  `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent('مرحبا، أرغب بالحصول على رقم السجل التجاري لمنجرة مزونة')}`;
+  `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent('مرحبا، أرغب بالحصول على رقم السجل التجاري لمزونة')}`;
 
 export default function TrustSection({ headingLevel = 'h2' }: { headingLevel?: 'h2' | 'h3' }) {
   const H = headingLevel;
@@ -17,7 +17,7 @@ export default function TrustSection({ headingLevel = 'h2' }: { headingLevel?: '
     <div className="bg-white border border-sand rounded-2xl p-5 sm:p-7">
       <H className="text-xl sm:text-2xl mb-2">فواتير موثّقة وضمان مكتوب وتحقق بالباركود</H>
       <p className="text-ink/70 leading-relaxed mb-5">
-        نعتمد في منجرة {siteConfig.name} نظامًا للفواتير والضمان يحفظ حقك من أول عربون حتى نهاية مدة الضمان.
+        نعتمد في {siteConfig.name} نظامًا للفواتير والضمان يحفظ حقك من أول عربون حتى نهاية مدة الضمان.
       </p>
       <ul className="grid sm:grid-cols-3 gap-3">
         {points.map((p) => (

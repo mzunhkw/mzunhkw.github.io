@@ -28,7 +28,7 @@ export default function ArticlePage({ article }: { article: Article }) {
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
     image: gallery.length > 0 ? gallery.map((g) => absoluteUrl(g.src)) : [absoluteUrl('/og-image.jpg?v=2')],
-    author: { '@type': 'Organization', name: `منجرة ${siteConfig.name}`, url: siteConfig.siteUrl },
+    author: { '@type': 'Organization', name: `${siteConfig.name}`, url: siteConfig.siteUrl },
     publisher: { '@id': `${siteConfig.siteUrl}/#store` },
   };
 

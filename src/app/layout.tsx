@@ -147,8 +147,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link
           rel="preload"
           as="image"
-          href="/logo-header.webp"
-          imageSrcSet="/logo-header-88.webp 88w, /logo-header.webp 132w"
+          href="/logo-header-v2.webp"
+          imageSrcSet="/logo-header-v2-88.webp 88w, /logo-header-v2.webp 132w"
           imageSizes="(max-width: 600px) 44px, 53px"
           fetchPriority="high"
         />

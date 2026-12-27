@@ -20,7 +20,7 @@ export default function ArticlesIndex() {
   const listLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'مقالات منجرة مزونة',
+    name: 'مقالات مزونة',
     description,
     url: absoluteUrl('/articles/'),
     inLanguage: 'ar',

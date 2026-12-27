@@ -12,10 +12,10 @@ import ProductCard from '@/components/ProductCard';
 // كنب الضجيج 70 · كنبات الضجيج 70 · تنجيد كنب الضجيج 50. المنجرة والمعرض فعليًا في الضجيج (مجمع علي عبدالوهاب).
 // الأقسام المعروضة: الظاهرة فقط (كنب، غرف نوم، مجالس، مساند) — تتبع hidden-sections.ts عبر visibleProducts.
 const PATH = '/athath-dajeej/';
-const TITLE = 'أثاث الضجيج | معرض ومنجرة مزونة — كنب وغرف نوم ومجالس';
-const H1 = 'أثاث الضجيج — معرض ومنجرة مزونة لتفصيل الكنب وغرف النوم والمجالس';
+const TITLE = 'أثاث الضجيج | معرض ومزونة — كنب وغرف نوم ومجالس';
+const H1 = 'أثاث الضجيج — معرض ومزونة لتفصيل الكنب وغرف النوم والمجالس';
 const DESCRIPTION =
-  'معرض ومنجرة مزونة في الضجيج منذ 2009: تفصيل كنب وقنفات، غرف نوم وكبتات وتسريحات، مجالس وديوانيات ومساند، وتنجيد كنب. زُر المعرض أو اطلب زيارة لأخذ المقاسات.';
+  'معرض ومزونة في الضجيج منذ 2009: تفصيل كنب وقنفات، غرف نوم وكبتات وتسريحات، مجالس وديوانيات ومساند، وتنجيد كنب. زُر المعرض أو اطلب زيارة لأخذ المقاسات.';
 
 const mapsLink = siteConfig.geo
   ? `https://www.google.com/maps?q=${siteConfig.geo.lat},${siteConfig.geo.lng}`
@@ -25,7 +25,7 @@ const SECTIONS = [
   {
     href: '/category/sofas/',
     title: 'كنب وقنفات الضجيج',
-    text: 'نفصّل الكنب والقنفات في منجرتنا بالضجيج: كنب زاوية، وكنب مودرن، وقنفات مفردة وأطقم كاملة، بالمقاس والقماش الذي تختاره.',
+    text: 'نفصّل الكنب والقنفات في ورشتنا بالضجيج: كنب زاوية، وكنب مودرن، وقنفات مفردة وأطقم كاملة، بالمقاس والقماش الذي تختاره.',
   },
   {
     href: '/kanab-amriki-kuwait/',
@@ -60,18 +60,18 @@ const SECTIONS = [
   {
     href: '/tanjeed-sofa-kuwait/',
     title: 'تنجيد كنب الضجيج',
-    text: 'تنجيد الكنب وتلبيس القنفات بقماش تركي داخل منجرتنا، ونجدد الإسفنج والقماش مع الحفاظ على الهيكل السليم.',
+    text: 'تنجيد الكنب وتلبيس القنفات بقماش تركي داخل ورشتنا، ونجدد الإسفنج والقماش مع الحفاظ على الهيكل السليم.',
   },
 ];
 
 const FAQS = [
   {
-    q: 'أين يقع معرض ومنجرة مزونة في الضجيج؟',
-    a: `معرضنا ومنجرتنا في ${siteConfig.address}، وساعات العمل ${siteConfig.hours}. ويمكنك أيضًا طلب زيارة لأخذ المقاسات في بيتك عبر واتساب.`,
+    q: 'أين يقع معرض ومزونة في الضجيج؟',
+    a: `معرضنا وورشتنا في ${siteConfig.address}، وساعات العمل ${siteConfig.hours}. ويمكنك أيضًا طلب زيارة لأخذ المقاسات في بيتك عبر واتساب.`,
   },
   {
     q: 'هل تصنعون الأثاث في الضجيج أم تبيعون أثاثًا جاهزًا؟',
-    a: `نصنع داخل منجرتنا في الضجيج منذ ${siteConfig.foundedYear}: فريقنا من النجارين والمنجدين يفصّل الكنب وغرف النوم والكبتات والمجالس والمساند حسب المقاس والتصميم الذي تختاره.`,
+    a: `نصنع داخل ورشتنا في الضجيج منذ ${siteConfig.foundedYear}: فريقنا من النجارين والمنجدين يفصّل الكنب وغرف النوم والكبتات والمجالس والمساند حسب المقاس والتصميم الذي تختاره.`,
   },
   {
     q: 'ماذا أجد في معرض الضجيج؟',
@@ -132,8 +132,8 @@ export default function DajeejPage() {
       <h1 className="text-2xl sm:text-4xl leading-tight mb-4">{H1}</h1>
       <div className="max-w-3xl space-y-3 text-ink/75 leading-relaxed">
         <p>
-          تبحث عن أثاث في الضجيج؟ منجرة مزونة منجرة ومعرض في الضجيج منذ {siteConfig.foundedYear}، نفصّل فيها الكنب والقنفات وغرف
-          النوم والكبتات والمجالس والمساند، وننجّد الكنب، وكل العمل داخل منجرتنا بفريق من النجارين والمنجدين.
+          تبحث عن أثاث في الضجيج؟ مزونة منجرة ومعرض في الضجيج منذ {siteConfig.foundedYear}، نفصّل فيها الكنب والقنفات وغرف
+          النوم والكبتات والمجالس والمساند، وننجّد الكنب، وكل العمل داخل ورشتنا بفريق من النجارين والمنجدين.
         </p>
         <p>
           زُر معرضنا في {siteConfig.address} لترى عينات الأقمشة والخشب والإسفنج وقطعًا من أعمالنا، أو أرسل لنا صورة التصميم عبر
@@ -150,7 +150,7 @@ export default function DajeejPage() {
       </div>
 
       <section className="mt-12" aria-labelledby="sections-title">
-        <h2 id="sections-title" className="text-xl sm:text-2xl mb-4">ماذا نفصّل في منجرتنا بالضجيج</h2>
+        <h2 id="sections-title" className="text-xl sm:text-2xl mb-4">ماذا نفصّل في ورشتنا بالضجيج</h2>
         <div className="grid sm:grid-cols-2 gap-3">
           {SECTIONS.map((s) => (
             <Link key={s.href} href={s.href} className="block bg-white border border-sand rounded-2xl p-4 hover:border-sage-soft">
@@ -163,7 +163,7 @@ export default function DajeejPage() {
 
       {items.length > 0 && (
         <section className="mt-12" aria-labelledby="works-title">
-          <h2 id="works-title" className="text-xl sm:text-2xl mb-4">من أعمال منجرتنا في الضجيج</h2>
+          <h2 id="works-title" className="text-xl sm:text-2xl mb-4">من أعمال ورشتنا في الضجيج</h2>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
             {items.map((p) => (
               <ProductCard key={p.slug} product={p} />

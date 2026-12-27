@@ -14,8 +14,8 @@ export default function Header() {
             {/* نسخة صغيرة مخصصة للهيدر (132×121، ~3 كيلوبايت) — انظر PERFORMANCE-LOG.md */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/logo-header.webp"
-              srcSet="/logo-header-88.webp 88w, /logo-header.webp 132w"
+              src="/logo-header-v2.webp"
+              srcSet="/logo-header-v2-88.webp 88w, /logo-header-v2.webp 132w"
               sizes="(max-width: 600px) 44px, 53px"
               alt={`شعار ${siteConfig.name} للستائر والكنب`}
               width={132}
@@ -48,7 +48,7 @@ export default function Header() {
               <path d="M20 20l-3.5-3.5" />
             </svg>
             <span className="sr-only">بحث في المنتجات</span>
-            <input type="search" name="q" placeholder="ابحث في أعمال الكنب والمجالس" autoComplete="off" />
+            <input type="search" name="q" placeholder="ابحث في أعمال الستائر والكنب" autoComplete="off" />
           </label>
           <span className="header-search-note">توصيل داخل الكويت</span>
         </form>

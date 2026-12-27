@@ -331,7 +331,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
         <section className="mt-10 flex flex-wrap gap-2" aria-label="روابط ذات صلة">
           {areaPage && (
             <Link href={areaPage.path} className="bg-cream border border-sand rounded-full px-3 py-1.5 text-sm hover:border-sage-soft">
-              نجار {areaPage.governorate} — منجرة مزونة
+              نجار {areaPage.governorate} — مزونة
             </Link>
           )}
           {curtainArea && (

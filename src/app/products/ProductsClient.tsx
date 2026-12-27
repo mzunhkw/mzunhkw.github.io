@@ -54,7 +54,7 @@ export default function ProductsClient() {
         type="search"
         aria-label="بحث عن منتج"
         className="w-full min-h-12 border border-sand bg-white rounded-xl px-5 mb-4"
-        placeholder="ابحث باسم القطعة أو رقمها MZ"
+        placeholder="ابحث عن ستارة أو كنب أو مجلس"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />

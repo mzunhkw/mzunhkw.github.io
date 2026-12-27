@@ -7,8 +7,8 @@ window.INVOICE_CONFIG = {
   // رابط الموقع الذي فيه صفحة التحقق /verify/
   site: 'https://mazunhkw.com',
   shop: {
-    ar: { name: 'منجرة مزونة', tagline: 'نجارة وتفصيل أثاث وتنجيد — الكويت', address: 'الضجيج — مجمع علي عبدالوهاب، الكويت' },
-    en: { name: 'Mazona Furniture and Decor', tagline: 'Carpentry, custom furniture & upholstery — Kuwait', address: 'Al-Dajeej, Ali Abdulwahab Complex, Kuwait' },
+    ar: { name: 'منجرة مزونة', tagline: 'ستائر وتفصيل كنب وتنجيد — الكويت', address: 'الضجيج — مجمع علي عبدالوهاب، الكويت' },
+    en: { name: 'Mazona Furniture and Decor', tagline: 'Curtains, custom sofas & upholstery — Kuwait', address: 'Al-Dajeej, Ali Abdulwahab Complex, Kuwait' },
     phone: '65061072',
     whatsapp: '96565061072', // صيغة دولية بدون +
     instagram: '@mazunhkw',
