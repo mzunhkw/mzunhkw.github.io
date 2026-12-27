@@ -64,7 +64,11 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   const path = `/products/${product.slug}/`;
   // نوع القطعة الجاهزة (صفحة /ready/<slug>/): في مسار التنقل، والقطع المشابهة من النوع نفسه أولًا
   const group = product.group ? READY_GROUPS.find((g) => g.slug === product.group) : undefined;
-  const sameCategory = visibleProducts.filter((p) => p.categorySlug === product.categorySlug && p.slug !== product.slug);
+  // الأعمال المشابهة: التالية لهذا العمل في القسم بشكل دائري — حتى يأخذ كل عمل روابط داخلية متساوية،
+  // بدل أن تتكرر أول ثلاثة أعمال في كل الصفحات وتبقى البقية شبه معزولة عن جوجل
+  const inCategory = visibleProducts.filter((p) => p.categorySlug === product.categorySlug);
+  const at = inCategory.findIndex((p) => p.slug === product.slug);
+  const sameCategory = [...inCategory.slice(at + 1), ...inCategory.slice(0, at)];
   const related = (group
     ? [...sameCategory.filter((p) => p.group === group.slug), ...sameCategory.filter((p) => p.group !== group.slug)]
     : sameCategory

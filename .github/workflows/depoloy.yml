@@ -87,6 +87,28 @@ jobs:
             exit 1
           fi
 
+  # فحص الموقع الحي بعد كل نشر (ويوميًا مع الجدول): نجاح النشر لا يعني أن الموقع يفتح.
+  # (2026-12-27) توقف الموقع بخطأ 526 (شهادة SSL بين Cloudflare وGitHub Pages) والنشر يظهر ناجحًا.
+  # فشل هذه الخطوة يرسل بريد تنبيه من GitHub.
+  live-check:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: التأكد أن الموقع يفتح للزوار وجوجل
+        run: |
+          for u in / /robots.txt /sitemap.xml /sitaer-wave-kuwait/; do
+            CODE=000
+            for i in 1 2 3; do
+              CODE=$(curl -sS -o /dev/null -m 30 -w '%{http_code}' "https://mazunhkw.com$u" || true)
+              case "$CODE" in 5*|000) sleep 20 ;; *) break ;; esac
+            done
+            echo "$u → $CODE"
+            case "$CODE" in
+              526|525) echo "::error title=الموقع متوقف — شهادة SSL::Cloudflare يرفض شهادة GitHub Pages ($CODE). راجع SSL/TLS في Cloudflare وشهادة Pages."; exit 1 ;;
+              5*|000|404) echo "::error title=الموقع لا يفتح::$u يرجع $CODE"; exit 1 ;;
+            esac
+          done
+
   indexnow:
     needs: [build, deploy]
     runs-on: ubuntu-latest
