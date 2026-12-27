@@ -119,6 +119,7 @@ export default function HomePage() {
               <span className="eyebrow">تخصصنا الأول</span>
               <h2 id="curtains-title">تفصيل ستائر ويفي وكتان</h2>
             </div>
+            <Link href="/prices/" className="text-sage underline underline-offset-4 whitespace-nowrap">الأسعار وحاسبة التكلفة</Link>
           </div>
           <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
             {curtainServices.map((s) => (

@@ -68,6 +68,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   staticUrls.push({
+    url: `${base}/prices/`,
+    lastModified: latest(gitLastModified('src/app/prices/page.tsx'), gitLastModified('src/data/prices.ts'), gitLastModified('src/data/services.ts')),
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  });
+  staticUrls.push({
     url: `${base}/warranty/`,
     lastModified: gitLastModified('src/app/warranty/page.tsx'),
     changeFrequency: 'yearly',
